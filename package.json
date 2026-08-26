@@ -1,0 +1,20 @@
+{
+  "name": "@cypherpotato/chrome-mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server for controlling real Chrome tabs through an extension and persistent daemon.",
+  "main": "src/main.js",
+  "bin": {
+    "chrome-mcp-electron": "./src/main.js"
+  },
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/main.js --daemon",
+    "mcp": "node src/main.js --mcp",
+    "check": "node --check src/main.js && node --check src/daemon.js && node --check src/daemonClient.js && node --check src/mcpServer.js && node --check src/browserRuntime.js && node --check extension/background.js && node --check extension/offscreen.js && node --check extension/popup.js && node --check tests/daemon.test.js",
+    "test": "node --test tests/daemon.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "ws": "^8.18.3"
+  }
+}

@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light dark; --bg:#f7f7f8; --surface:rgba(20,20,24,.06); --border:#dfdfe3; --text:#18181b; --muted:#71717a; --success:#067647; --error:#b42318; }
+@media (prefers-color-scheme:dark) { :root { --bg:#171717; --surface:rgba(255,255,255,.08); --border:#2c2c2c; --text:#f4f4f5; --muted:#a1a1aa; --success:#75e0a7; --error:#fda29b; } }
+body { background:var(--bg); color:var(--text); font:13px system-ui,sans-serif; margin:0; width:440px; }
+main { display:grid; gap:14px; padding:18px; }
+header,.section-title,.name-row,.actions { align-items:center; display:flex; gap:8px; justify-content:space-between; }
+h1 { font-size:17px; margin:0; } p { color:var(--muted); margin:3px 0 0; }
+.status { background:var(--surface); border-radius:99px; color:var(--muted); padding:7px 11px; } .status.online { color:var(--success); }
+label,.section-title { color:var(--muted); font-size:12px; }
+input { background:var(--surface); border:1px solid var(--border); border-radius:10px; color:var(--text); flex:1; font:inherit; height:38px; padding:0 12px; }
+button { background:var(--surface); border:0; border-radius:99px; color:var(--text); cursor:pointer; font:inherit; min-height:36px; padding:0 14px; }
+button:hover { background:color-mix(in srgb,var(--surface),var(--text) 8%); } button:focus-visible,input:focus-visible { outline:2px solid var(--muted); outline-offset:2px; }
+.actions button { flex:1; }
+section { display:grid; gap:8px; }
+.tabs { background:var(--surface); border:1px solid var(--border); border-radius:12px; max-height:240px; overflow:auto; }
+.tab { border-bottom:1px solid var(--border); display:grid; gap:3px; padding:10px 12px; } .tab:last-child { border-bottom:0; }
+.tab strong { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .tab span { color:var(--muted); font-size:11px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.empty { color:var(--muted); padding:22px; text-align:center; }
+#message { color:var(--muted); min-height:18px; } #message.error { color:var(--error); } #message.success { color:var(--success); }

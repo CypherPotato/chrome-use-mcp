@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chrome MCP</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>Chrome MCP</h1><p>Use this Chrome profile as an agent browser.</p></div>
+      <span id="connection" class="status">Offline</span>
+    </header>
+    <label for="instanceName">Instance name</label>
+    <div class="name-row">
+      <input id="instanceName" maxlength="80" autocomplete="off">
+      <button id="saveName" type="button">Save</button>
+    </div>
+    <div class="actions">
+      <button id="setDefault" type="button">Use as default</button>
+      <button id="registerTab" type="button">Register active tab</button>
+    </div>
+    <section>
+      <div class="section-title"><span>Available tabs</span><strong id="tabCount">0</strong></div>
+      <div id="tabs" class="tabs"></div>
+    </section>
+    <div id="message" role="status" aria-live="polite"></div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "116",
+  "name": "Chrome MCP Bridge",
+  "version": "0.1.0",
+  "description": "Expose real Chrome tabs to the Chrome MCP daemon.",
+  "permissions": [
+    "alarms",
+    "cookies",
+    "debugger",
+    "offscreen",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Chrome MCP"
+  }
+}
